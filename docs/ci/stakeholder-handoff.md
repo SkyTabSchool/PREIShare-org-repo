@@ -90,8 +90,8 @@ When that run exists, require at least:
 
 Also leave these off the required list: jobs that are not in `pr-ci.yml`, deploy jobs, and any secret stored in the workflow just to make a check pass.
 
-**Status after verification:** [x] Not enabled yet  /  [ ] Enabled on main
-**Evidence:** `docs/ci/e2e-verification-log.md` (2026-11-21). Every box on the branch-protection checklist is still open. The maintainer line and the “date verified against a real PR check run” line are blank. A protection lookup without credentials returned HTTP 401, so enforcement on `main` was not confirmed.
+**Status after verification:** [ ] Not enabled yet  /  [x] Enabled on main
+**Evidence:** `docs/ci/branch-protection-checklist.md` Enforcement record (2026-12-09). Classic branch protection on `main` saved require a pull request before merging, at least one human approving review, and required status check `Install Dependancies`. Restricting merge to Maintainer with admin access only did not save and remains a human process rule. Earlier `docs/ci/e2e-verification-log.md` (2026-11-21) still records the pre-enforcement gap.
 
 ---
 
