@@ -209,3 +209,21 @@ over a missing automated check without a team decision.
 - A named human reviewer owns the GitHub review and the merge click.
 - If AI and CI disagree with your judgment, trust evidence and teammates — not
   the model's confidence.
+
+## Revision after the sample privacy review
+
+Added after the critique in docs/ci/sample-pr-review/critique-and-prompt-revision.md.
+This section does not replace the system instruction or the required output shape above.
+Edit this file only. Do not create a second prompt file.
+
+### Rules added for named gaps only
+- Gap from the critique: Claims without a quote from the change (real-member-data severity inference; “no consent or visibility check”)
+  - Rule added: Do not state severity, absence, or risk from inference alone — every finding field that makes a claim must include a quote from the pasted change, or write not found.
+- Gap from the critique: no second gap
+  - Rule added: none
+
+### Rules that must remain true
+- The assistant is an advisor only. It must not approve, merge, or say the change is ready to merge.
+- Every finding must include a quote from the change. No quote means no finding.
+- Use the required output shape already defined in this file. Do not add an Approve or Merge field.
+- Passing automatic checks are not permission to merge.
