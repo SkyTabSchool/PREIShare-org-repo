@@ -34,8 +34,8 @@
 - Problems sent back to the agent: none, or a short list
 
 ## Apply status
-- Existing Supabase project label only (no URL with a key, no password): <project name>
-- Applied / Not applied yet:
+- Existing Supabase project label only (no URL with a key, no password): yixnhrotyolbriyirijf
+- Applied / Not applied yet: yes
 - New Supabase project created: no
 
 ## Risks
