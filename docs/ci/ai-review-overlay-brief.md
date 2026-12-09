@@ -3,7 +3,7 @@
 ## Words we will use
 
 - **Pull request:** A pull request is a proposal to change the shared project, not the change itself until a person accepts it.
-- **CI check:** A CI check is the automatic run of install, typecheck, and build; a green check means those commands passed.
+- **CI check:** A CI check is the automatic run of install, typecheck, build, lint, and test; a green check means those commands passed.
 - **Merge:** A merge is when a person accepts the proposal so it becomes part of the main shared copy.
 - **Review comment:** A review comment is a note on the proposal; it is not an approval and not a merge.
 
@@ -12,12 +12,12 @@
 These pieces are done and working.
 
 - Existing workflow (do not create another): `.github/workflows/pr-ci.yml`
-- What that check already runs: install, typecheck, and build
+- What that check already runs: `npm ci`, then `npm run typecheck`, `npm run build`, `npm run lint`, and `npm run test` (GitHub check name: `Install Dependancies`)
 - Branch-protection notes already written: `docs/ci/branch-protection-checklist.md`
 - Prompt pack already drafted (refine this file later; do not invent a new name): `docs/ci/ai-pr-review-prompts.md`
 - Verification log already written: `docs/ci/e2e-verification-log.md`
 - Stakeholder handoff already written: `docs/ci/stakeholder-handoff.md`
-- Hosting: keep the existing Production URL. Do not create a new hosting project.
+- Hosting: keep the existing Production URL from `docs/vercel-hobby-setup.md` (`https://prei-share-org-repo-tau.vercel.app/`). Do not create a new hosting project.
 
 ## What this topic adds
 
@@ -39,10 +39,10 @@ Name only these. Later steps will write them. This brief only names them.
 
 ## Risks a green check cannot decide
 
-- **Sign-in:** Who is allowed to be logged in is a human access decision, and a passing test cannot decide that alone.
-- **Money:** Charges, payments, or money records need a person to judge fitness and risk, and a passing test cannot decide that alone.
-- **Privacy:** A green check cannot tell whether member information, such as an email, would reach the wrong people.
-- **Product intent:** A green check cannot tell whether the change still matches what PREIshare is for.
+- **Sign-in:** Who is allowed to be logged in, and whether auth routes are safe, is outside the five CI commands; a passing test cannot decide that alone.
+- **Money:** Charges, payments, or money records are not covered by install, typecheck, build, lint, or test, so a green check cannot decide fitness or risk alone.
+- **Privacy:** A green check cannot tell whether member information, such as an email or other Supabase data, would reach the wrong people.
+- **Product intent:** A green check cannot tell whether the change still matches what PREIshare is for: helping investors make intelligent decisions.
 
 ## Who is allowed to decide
 
