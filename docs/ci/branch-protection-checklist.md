@@ -44,3 +44,32 @@ AI review prompts never replace human approval. A person still approves or reque
 
 ## Notes for Sprint 6 handoff
 A red required check should block merge. A green check means automated quality gates passed — not that product review is done.
+
+## Enforcement record
+
+This section was added after the existing checklist. The sections above stay in this file. They describe the rules we intended. This section records what GitHub actually saved. Branch protection is a GitHub website setting, not code. Writing this file does not turn a rule on. A rule that did not save is not enforced. Do not describe it as on.
+
+- Date: 2026-12-09
+- GitHub user who tried: SkyTabSchool
+- Repository visibility seen on the repo page: public
+- Could open Settings and change rules: yes, I am an admin
+- Screen used: classic branch protection
+- Branch name pattern: `main`
+- Paid upgrade: No paid GitHub upgrade was purchased.
+
+### Intended rules versus what saved
+
+From `docs/ci/pr-approval-roles.md`: approver is **Human reviewer of record**; merger is **Maintainer with admin access**; approval count is **at least 1**. The AI assistant is not an approver and must not merge.
+
+- Require a pull request before merging. Wanted: yes. Result: saved. What I saw after refresh: “Require a pull request before merging” remained enabled for `main`.
+- Human approvals before merge. Count and approver roles from `docs/ci/pr-approval-roles.md`: at least 1 approval by the Human reviewer of record. Count is at least 1. The AI assistant is not an approver. Result: saved. What I saw after refresh: required approving reviews set to 1; GitHub does not label that reviewer as “Human reviewer of record.”
+- Required status check from the existing workflow `.github/workflows/pr-ci.yml`. Exact check name selected, or exact name searched if it was not listed: `Install Dependancies`. No new workflow was added. Result: saved. What I saw after refresh: required status check listed as `Install Dependancies`.
+- Who may merge, from `docs/ci/pr-approval-roles.md`: Maintainer with admin access. Did GitHub limit merge to those people? no. If no, this limit is not enforced by GitHub.
+
+### Gaps
+
+- Restrict merge to Maintainer with admin access only: not enforced by GitHub. Classic branch protection saved the pull-request, one-approval, and `Install Dependancies` gates; it did not show a control that names or limits merge to the Maintainer with admin access role from `docs/ci/pr-approval-roles.md`. That limit remains a human process rule.
+
+### What humans still do
+
+People still follow `docs/ci/human-judgment-checklist.md` and `docs/ci/ai-review-orchestration.md` before merge, including when GitHub did not save the rule. The sample review in `docs/ci/sample-pr-review/critique-and-prompt-revision.md` is advice only and is not a required status check. The AI assistant does not approve or merge. The existing pr-ci workflow remains the only automated check this record tried to require.
