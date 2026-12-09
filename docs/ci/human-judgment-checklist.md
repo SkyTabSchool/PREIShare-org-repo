@@ -118,6 +118,18 @@ The AI must not decide whether the change matches PREIshare’s purpose, declare
 
 ---
 
+## Practice
+
+Walk one risk with the checklist so the outcomes stay concrete. This is practice for the Human reviewer of record. It is not a sample pull request review.
+
+**Risk walked: Privacy.** Suppose the diff adds a page that prints every member email from Supabase to anyone who opens the URL. Evidence the human can point at: the new route file and the query that selects emails without an owner check.
+
+**Mark: fail.** Member information would reach the wrong people.
+
+A green existing pr-ci check still does not allow merge. Fail on privacy blocks merge until the author fixes the exposure and the Human reviewer of record marks the section again.
+
+---
+
 ## After the four sections
 
 1. If any section is **fail** or **needs-info**, do not approve. Request changes or ask the author for the missing evidence. Merge stays blocked.
