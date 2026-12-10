@@ -35,7 +35,7 @@ stakeholder demo.
 | Store vectors next to property data | pgvector enabled; sample listings live in `public.properties` with nullable `embedding vector(1536)` | `supabase/migrations/20250315000000_enable_pgvector_properties.sql` |
 | Rankable matches for demo queries | `match_properties` orders by cosine distance and returns `1 - distance` as similarity | `supabase/migrations/20250315000001_match_properties_function.sql` |
 | Something stakeholders can try | `POST /api/properties/search` and a search page that renders that response in server order | `src/routes/api/properties/search.ts`, `src/routes/search.tsx` |
-| Proof it works on sample listings | 8 seeded listings and a recorded query pass | `data/sample-properties.json`, `scripts/seed-property-embeddings.ts`, `docs/semantic-search-verification.md` |
+| Proof it works on sample listings | 8 seeded listings and a recorded query pass | `data/sample-properties.json`, `scripts/seed-property-embeddings.ts`, `docs/semantic-search/semantic-search-verification.md` |
 
 ### What the verification pass showed
 
@@ -139,8 +139,8 @@ The refine cycle changed no code and no seed text. Top hit on every requirements
 
    Expect 8 inserts, each logged with 1536 dimensions. If the verification seed is already loaded, skip this step. A second run inserts the same ids, logs duplicate-key failures, and does not refresh embeddings.
 4. Start the app with `npm run dev` and open `http://localhost:3000/search`.
-5. Try the four queries in `docs/semantic-search-requirements.md` section 3, plus the keyword-trap sentence in section 2 of this handoff if you want the “keyword search would fail” demo.
-6. Compare titles and the “best first” order with `docs/semantic-search-verification.md`. Scores will not match to three decimals if the model or the listing text changes. The top title for each requirements query should still be the pine-bay cabin, the schools home, the walkable downtown condo, and the irrigated cropland.
+5. Try the four queries in `docs/semantic-search/semantic-search-requirements.md` section 3, plus the keyword-trap sentence in section 2 of this handoff if you want the “keyword search would fail” demo.
+6. Compare titles and the “best first” order with `docs/semantic-search/semantic-search-verification.md`. Scores will not match to three decimals if the model or the listing text changes. The top title for each requirements query should still be the pine-bay cabin, the schools home, the walkable downtown condo, and the irrigated cropland.
 
 ## 7. Next actions for later Sprint 5 work
 
@@ -149,7 +149,7 @@ Each item stays outside this tutorial until someone writes a requirements note f
 1. **Filters + vector search.** Add a structured constraint such as max price in the SQL function and the API, and still order the remaining rows by `<=>`. `price` is already stored and is not part of the embedding. Requirements §6 currently forbids price and beds filters on this page, so this needs its own brief. Do not embed the filter fields.
 2. **Hybrid search.** Add a keyword or full-text signal beside cosine similarity and write down how the two scores combine. Today there is only `1 - (embedding <=> query)`. A minimum similarity was discussed in the refine cycle and explicitly not added; decide that in the open before hiding low scores.
 3. **Re-embed on update.** When `title` or `description` changes, rebuild the canonical string (`title`, blank line, `description`) with the same model and 1536 dimensions, and store the new vector. Replace the seed’s insert-only loop with skip-or-upsert on `id` before anyone runs it again. Null embeddings are already excluded by `match_properties`.
-4. **Grow the evaluation set.** The schools query has one convincing listing, which is why ranks 2 and 3 look wrong. Add listings that are real neighbors for each requirements query, keep the farmland row as the near-miss control, and freeze the query list plus the expected top title so a later change can be checked against `docs/semantic-search-verification.md`.
+4. **Grow the evaluation set.** The schools query has one convincing listing, which is why ranks 2 and 3 look wrong. Add listings that are real neighbors for each requirements query, keep the farmland row as the near-miss control, and freeze the query list plus the expected top title so a later change can be checked against `docs/semantic-search/semantic-search-verification.md`.
 5. **CI considerations.** Safe to automate later: migration SQL still enables `vector` before the column, the column stays `vector(1536)`, and helper tests that do not call the network (empty input, dimension check, canonical text). Leave live embedding calls and seed inserts manual. They spend provider quota and the current seed is not idempotent.
 6. **Observability.** For a bad ranking, log the query text, the latency of embed plus `match_properties`, and the top titles with similarity. Keep listing text and buyer queries out of client logs that leave the machine. Do not log `EMBEDDING_API_KEY` or `SUPABASE_SERVICE_ROLE_KEY`.
 
@@ -163,9 +163,9 @@ Each item stays outside this tutorial until someone writes a requirements note f
 
 ## 9. Sources used for this handoff
 
-- `docs/semantic-search-requirements.md` — client story, example queries, success criteria, in-scope and out-of-scope lists
-- `docs/embedding-data-model.md` — canonical embedding string, dimension stand-in, cosine reminder, top-K of 5, and the earlier `property_listings` mapping
-- `docs/pgvector-setup-plan.md` — extension-then-column order, `vector(1536)`, `<=>`, no index in the first migration, env names
-- `docs/semantic-search-verification.md` — 2026-11-07 results, keyword trap, seed re-run failure, and the demo sign-off
+- `docs/semantic-search/semantic-search-requirements.md` — client story, example queries, success criteria, in-scope and out-of-scope lists
+- `docs/semantic-search/embedding-data-model.md` — canonical embedding string, dimension stand-in, cosine reminder, top-K of 5, and the earlier `property_listings` mapping
+- `docs/semantic-search/pgvector-setup-plan.md` — extension-then-column order, `vector(1536)`, `<=>`, no index in the first migration, env names
+- `docs/semantic-search/semantic-search-verification.md` — 2026-11-07 results, keyword trap, seed re-run failure, and the demo sign-off
 
 Files those docs point at, used to record what shipped: `supabase/migrations/20250315000000_enable_pgvector_properties.sql`, `supabase/migrations/20250315000001_match_properties_function.sql`, `src/lib/embeddings/generate.ts`, `src/lib/embeddings/types.ts`, `src/lib/property-search.ts`, `src/routes/api/properties/search.ts`, `src/routes/search.tsx`, `scripts/seed-property-embeddings.ts`, `data/sample-properties.json`.

@@ -18,8 +18,8 @@ Sign-in itself is out of scope (requirements brief, section 5).
 
 ## Sources
 
-- `docs/preishare-dashboard-requirements.md` — actor, regions, must-haves, success checks
-- `docs/dashboard-routing-plan.md` — URLs, layout vs page split, navigation labels
+- `docs/dashboard/preishare-dashboard-requirements.md` — actor, regions, must-haves, success checks
+- `docs/dashboard/dashboard-routing-plan.md` — URLs, layout vs page split, navigation labels
 
 ## Layout regions
 

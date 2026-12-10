@@ -5,7 +5,7 @@
 Design-only blueprint for sponsor auth and property listings.
 Step 6 migrations must follow this document. Do not add tables or policies that this file does not name. Update this file first if the set of tables or policies changes.
 
-Consumed from: [docs/sponsor-auth-requirements.md](../sponsor-auth-requirements.md).
+Consumed from: [docs/requirements/sponsor-auth-requirements.md](../requirements/sponsor-auth-requirements.md).
 
 The listings table already exists as `public.property_listings` in [supabase/migrations/20250321000000_property_listings.sql](../../supabase/migrations/20250321000000_property_listings.sql). This blueprint keeps that name and those columns. It does not add a second listings table. The new table for Step 6 is `public.profiles`.
 

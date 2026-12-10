@@ -121,7 +121,7 @@ Work in this order. Each step should be one prompt, then a check, then the next 
 
 Prompt rules:
 
-- Point the agent at this file (`docs/preishare-dashboard-requirements.md`) as scope control.
+- Point the agent at this file (`docs/dashboard/preishare-dashboard-requirements.md`) as scope control.
 - Ask for TypeScript, TanStack Start file-based routes, and React components that match existing files under `src/routes/` and `src/components/`.
 - Ask for placeholders and empty states only. Do not ask for live data, auth, or payments.
 - After each milestone, compare the result to section 6. Refine only what failed the check.

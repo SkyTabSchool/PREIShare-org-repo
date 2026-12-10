@@ -7,14 +7,14 @@ This doc is the contract for pgvector migrations, TypeScript types, seed/backfil
 It is not SQL and not application code yet.
 
 Every later step (migration, helpers, seed, ranked search UI) should stay checkable against
-[`docs/semantic-search-requirements.md`](semantic-search-requirements.md)—especially the
+[`docs/semantic-search/semantic-search-requirements.md`](semantic-search-requirements.md)—especially the
 example queries (section 3) and success criteria (section 4).
 
 ## Sources
 
-- [`docs/semantic-search-requirements.md`](semantic-search-requirements.md)
-- [`docs/embeddings-learner-notes.md`](embeddings-learner-notes.md)
-- [`docs/vector-search-learner-notes.md`](vector-search-learner-notes.md)
+- [`docs/semantic-search/semantic-search-requirements.md`](semantic-search-requirements.md)
+- [`docs/semantic-search/embeddings-learner-notes.md`](embeddings-learner-notes.md)
+- [`docs/semantic-search/vector-search-learner-notes.md`](vector-search-learner-notes.md)
 
 ## Overview
 
@@ -158,11 +158,11 @@ This doc does not define SQL operators yet. For implementers, the ranking contra
 ## Open questions
 
 - Exact embedding model name and final dimension (fill in a later step; keep one choice end-to-end)
-- Final similarity operator / distance metric in SQL (align with [`docs/vector-search-learner-notes.md`](vector-search-learner-notes.md); cosine is the working reminder until chosen)
+- Final similarity operator / distance metric in SQL (align with [`docs/semantic-search/vector-search-learner-notes.md`](vector-search-learner-notes.md); cosine is the working reminder until chosen)
 - Default top-K for the first API (notes suggest trying K = 5)
 - Whether `city` / `price` appear on the demo seed set for display realism (neither is required for embedding or ranking)
-- ~~How this tutorial entity maps onto existing `property_listings`~~ — resolved in [`docs/pgvector-setup-plan.md`](pgvector-setup-plan.md): alter `property_listings` (add `embedding vector(1536)`); do not create a parallel `properties` table; leave owner RLS as-is for this slice
+- ~~How this tutorial entity maps onto existing `property_listings`~~ — resolved in [`docs/semantic-search/pgvector-setup-plan.md`](pgvector-setup-plan.md): alter `property_listings` (add `embedding vector(1536)`); do not create a parallel `properties` table; leave owner RLS as-is for this slice
 
 ## Handoff
 
-Next: implement the Supabase migration ordered in [`docs/pgvector-setup-plan.md`](pgvector-setup-plan.md) (enable `vector`, then add nullable `embedding vector(1536)` on `property_listings`).
+Next: implement the Supabase migration ordered in [`docs/semantic-search/pgvector-setup-plan.md`](pgvector-setup-plan.md) (enable `vector`, then add nullable `embedding vector(1536)` on `property_listings`).

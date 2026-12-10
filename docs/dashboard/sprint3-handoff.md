@@ -27,7 +27,7 @@ What a stakeholder should take away:
 
 ## Brief highlights
 
-Source: [`docs/investor-dashboard-brief.md`](investor-dashboard-brief.md).
+Source: [`docs/dashboard/investor-dashboard-brief.md`](investor-dashboard-brief.md).
 
 | Investor goal | How the shell meets it |
 | --- | --- |
@@ -54,7 +54,7 @@ Explicit non-goals kept out of this sprint: sign-in, live Supabase or PostgreSQL
 - Home widgets: `StatsCard`, `PortfolioSummary`, `RecentActivity`.
 - Area shells: `PortfolioTable`, `DealsList`, `ProfileCard`.
 - Responsive rules and a basic accessibility baseline in `src/styles/dashboard.css` (focusable controls, accessible names, drawer removed from tab order when closed).
-- Verification walkthrough: [`docs/verification-checklist.md`](verification-checklist.md). Overall result: ready for stakeholder handoff. No blocker defects.
+- Verification walkthrough: [`docs/dashboard/verification-checklist.md`](verification-checklist.md). Overall result: ready for stakeholder handoff. No blocker defects.
 
 `npm run typecheck` is available (`tsc --noEmit`). Pull-request CI also runs `npm run build`, `npm run lint`, and `npm run test`, in that order after install.
 
@@ -83,7 +83,7 @@ Do not hand-edit `src/routeTree.gen.ts`. Add a route by adding a file and runnin
 
 ## Component inventory
 
-Locked names from [`docs/component-plan.md`](component-plan.md). Dashboard header is `src/components/layout/Header.tsx`. The older `src/components/Header.tsx` is starter chrome, not the investor shell.
+Locked names from [`docs/dashboard/component-plan.md`](component-plan.md). Dashboard header is `src/components/layout/Header.tsx`. The older `src/components/Header.tsx` is starter chrome, not the investor shell.
 
 ### Layout (shared chrome)
 
@@ -117,7 +117,7 @@ Mock rows are inline constants (or default props) inside those components. There
 
 ## Verification checklist highlights
 
-Full evidence: [`docs/verification-checklist.md`](verification-checklist.md). Walkthrough on **http://localhost:3002** (ports 3000 and 3001 were already in use). Sources of truth: the brief, [`docs/dashboard-ia.md`](dashboard-ia.md), and the component plan.
+Full evidence: [`docs/dashboard/verification-checklist.md`](verification-checklist.md). Walkthrough on **http://localhost:3002** (ports 3000 and 3001 were already in use). Sources of truth: the brief, [`docs/dashboard/dashboard-ia.md`](dashboard-ia.md), and the component plan.
 
 | Group | Result |
 | --- | --- |
@@ -193,10 +193,10 @@ Foundations to keep: file-based routes under `src/routes/dashboard/`, one layout
 
 ## References
 
-- Client brief: [`docs/investor-dashboard-brief.md`](investor-dashboard-brief.md)
-- Information architecture: [`docs/dashboard-ia.md`](dashboard-ia.md)
-- Component inventory: [`docs/component-plan.md`](component-plan.md)
-- Verification: [`docs/verification-checklist.md`](verification-checklist.md)
-- Architecture decisions: [`docs/architecture-decisions.md`](architecture-decisions.md)
+- Client brief: [`docs/dashboard/investor-dashboard-brief.md`](investor-dashboard-brief.md)
+- Information architecture: [`docs/dashboard/dashboard-ia.md`](dashboard-ia.md)
+- Component inventory: [`docs/dashboard/component-plan.md`](component-plan.md)
+- Verification: [`docs/dashboard/verification-checklist.md`](verification-checklist.md)
+- Architecture decisions: [`docs/dashboard/architecture-decisions.md`](architecture-decisions.md)
 - Dashboard styles: `src/styles/dashboard.css`
 - Nav source of truth: `src/components/layout/navConfig.ts`

@@ -1,8 +1,8 @@
 # Vector search learner notes (PREIshare)
 
 Notes for the semantic-search tutorial slice (Step 3: similarity ranking).
-Check examples against `docs/semantic-search-requirements.md` and the embedding
-pipeline in `docs/embeddings-learner-notes.md`.
+Check examples against `docs/semantic-search/semantic-search-requirements.md` and the embedding
+pipeline in `docs/semantic-search/embeddings-learner-notes.md`.
 
 ## 1. My plain-language definition
 Vector similarity ranking means: turn the buyer’s query into an embedding,
@@ -77,7 +77,7 @@ I will reject agent output later unless I can answer YES to these:
 7. If sample data includes an intentional semantic match with different wording, does that row rank above an unrelated keyword-only distractor?
 
 ## 8. Link back to requirements
-Relevant example queries from `docs/semantic-search-requirements.md`:
+Relevant example queries from `docs/semantic-search/semantic-search-requirements.md`:
 - “quiet cabin near water with good rental upside”
 - “family-friendly home close to good schools”
 - “downtown condo walkable to restaurants”

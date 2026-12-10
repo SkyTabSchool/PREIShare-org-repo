@@ -17,7 +17,7 @@ These pieces are done and working.
 - Prompt pack already drafted (refine this file later; do not invent a new name): `docs/ci/ai-pr-review-prompts.md`
 - Verification log already written: `docs/ci/e2e-verification-log.md`
 - Stakeholder handoff already written: `docs/ci/stakeholder-handoff.md`
-- Hosting: keep the existing Production URL from `docs/vercel-hobby-setup.md` (`https://prei-share-org-repo-tau.vercel.app/`). Do not create a new hosting project.
+- Hosting: keep the existing Production URL from `docs/setup/vercel-hobby-setup.md` (`https://prei-share-org-repo-tau.vercel.app/`). Do not create a new hosting project.
 
 ## What this topic adds
 

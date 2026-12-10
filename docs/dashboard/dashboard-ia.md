@@ -5,7 +5,7 @@ Map of investor-facing pages for the dashboard shell (mock data only).
 No auth flows, admin tools, or live API contracts in this sprint.
 
 ## Brief summary
-Source: `docs/investor-dashboard-brief.md` (Sprint 3 shell).
+Source: `docs/dashboard/investor-dashboard-brief.md` (Sprint 3 shell).
 
 PREIshare helps investors make intelligent decisions. This sprint is a clean, trustworthy **shell**: responsive layout, nested file-based routes, and reusable placeholders. Members should scan portfolio value, browse open deals, and review a profile without leaving the shell. Content is **mock data** (made-up sample content), labeled so stakeholders know it is not a live portfolio.
 

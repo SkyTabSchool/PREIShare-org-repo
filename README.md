@@ -34,5 +34,5 @@ These are the scripts defined in `package.json`:
 
 ## Docs
 
-- Sprint 3 handoff (demo script, routes, limitations): [docs/sprint3-handoff.md](docs/sprint3-handoff.md)
-- Architecture decisions: [docs/architecture-decisions.md](docs/architecture-decisions.md)
+- Sprint 3 handoff (demo script, routes, limitations): [docs/dashboard/sprint3-handoff.md](docs/dashboard/sprint3-handoff.md)
+- Architecture decisions: [docs/dashboard/architecture-decisions.md](docs/dashboard/architecture-decisions.md)

@@ -6,7 +6,7 @@
 
 An architecture decision record states what we decided, why, and what follows. These four decisions describe the investor dashboard shell. They do not replace the client brief. If this file and the app disagree, trust `src/routes/dashboard/`, `src/components/layout/`, and `src/styles/dashboard.css`, then update this record.
 
-Companion docs: [`docs/sprint3-handoff.md`](sprint3-handoff.md), [`docs/investor-dashboard-brief.md`](investor-dashboard-brief.md), [`docs/dashboard-ia.md`](dashboard-ia.md), [`docs/component-plan.md`](component-plan.md), [`docs/verification-checklist.md`](verification-checklist.md).
+Companion docs: [`docs/dashboard/sprint3-handoff.md`](sprint3-handoff.md), [`docs/dashboard/investor-dashboard-brief.md`](investor-dashboard-brief.md), [`docs/dashboard/dashboard-ia.md`](dashboard-ia.md), [`docs/dashboard/component-plan.md`](component-plan.md), [`docs/dashboard/verification-checklist.md`](verification-checklist.md).
 
 ---
 

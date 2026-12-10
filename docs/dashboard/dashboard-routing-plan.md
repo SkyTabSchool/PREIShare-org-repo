@@ -3,7 +3,7 @@
 ## Purpose
 
 Map investor-facing dashboard URLs to TanStack Start route files before any further UI generation.
-Source requirements: `docs/preishare-dashboard-requirements.md`.
+Source requirements: `docs/dashboard/preishare-dashboard-requirements.md`.
 
 This plan records the route files already in `src/routes/` (look only; no new route files in this step). Later implementation should extend this tree. It should not replace the root layout or delete `/` and `/about`.
 

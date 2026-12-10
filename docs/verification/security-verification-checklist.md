@@ -3,7 +3,7 @@
 **Date:** 2026-11-06  
 **Verifier:** Coding-agent re-run. Student sign-off is still blank.  
 **Build / branch:** `main` at `3ef6816` plus uncommitted auth/session fixes (`src/routes/login.tsx`, `src/server/sponsor-session.ts`, `src/routes/dashboard/properties.tsx`, `src/routes/dashboard/properties.new.tsx`).  
-**Related docs:** [docs/sponsor-auth-requirements.md](sponsor-auth-requirements.md), [docs/env-var-checklist.md](env-var-checklist.md), [docs/data-model-and-rls-matrix.md](data-model-and-rls-matrix.md)
+**Related docs:** [docs/requirements/sponsor-auth-requirements.md](../requirements/sponsor-auth-requirements.md), [docs/setup/env-var-checklist.md](../setup/env-var-checklist.md), [docs/data-model/data-model-and-rls-matrix.md](../data-model/data-model-and-rls-matrix.md)
 
 Status values: `pass` | `fail` | `not-run`
 
@@ -18,7 +18,7 @@ This draft records what was actually checked on the re-run. Throwaway sponsors `
 | 1.1 | Browser-safe client (`src/lib/supabase.browser.ts`, formerly `supabase.client.ts`) uses only public URL + anon key | Re-opened the file. It calls `createClient` with `import.meta.env.VITE_SUPABASE_URL` and `import.meta.env.VITE_SUPABASE_ANON_KEY` only. No service-role import and no `process.env` read. | pass | Renamed away from `*.client.ts` so Start SSR import protection allows route imports. |
 | 1.2 | Service-role / secret key used only in server module (`src/lib/supabase.server.ts`) or never used in this topic | `SUPABASE_SERVICE_ROLE_KEY` is read only inside `createSupabaseServiceRoleClient` in `src/lib/supabase.server.ts`. Properties list/create call `createRequestSupabase()`, which builds an anon-key client and seeds it from httpOnly session cookies. | pass | Other server modules still call the service-role client: `src/server/listings.ts` and `src/lib/auth/session.ts` (session adopt/validate/sign-out). Those paths are outside the properties pages. See section 7. |
 | 1.3 | No raw secrets committed in source or checklist | `git check-ignore` matches `.env` and `.env.local`. `git ls-files` does not track them. Tracked-file scan found the name `SUPABASE_SERVICE_ROLE_KEY` and placeholder text only; no live JWT payloads. | pass | No key values are copied into this checklist. |
-| 1.4 | `.env.example` documents required vars without real values | Compared with `docs/env-var-checklist.md`. Both list `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `SUPABASE_URL`, and `SUPABASE_SERVICE_ROLE_KEY`. Example values remain placeholders. | pass | |
+| 1.4 | `.env.example` documents required vars without real values | Compared with `docs/setup/env-var-checklist.md`. Both list `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `SUPABASE_URL`, and `SUPABASE_SERVICE_ROLE_KEY`. Example values remain placeholders. | pass | |
 
 **Section result:** pass
 
@@ -42,7 +42,7 @@ This draft records what was actually checked on the re-run. Throwaway sponsors `
 | # | Check | How you verified | Status | Notes |
 |---|--------|------------------|--------|-------|
 | 3.1 | Signed-in sponsor sees property list UI from `src/routes/dashboard/properties.tsx` | While signed in as A, opened `/dashboard/properties`. Heading **Your properties** rendered with the signed-in email in the shell. | pass | |
-| 3.2 | List shows only rows owned by the current sponsor (per docs/data-model-and-rls-matrix.md) | After A created a listing, A’s list showed only **Sponsor A Test Property**. Signed in as B: list was empty and did not include A’s title. Loader uses `createRequestSupabase()` with no owner filter; migration policy `listings_select_own` is `USING (owner_id = auth.uid())`. | pass | Also confirmed via anon-key client as B: `select` returned 0 rows. |
+| 3.2 | List shows only rows owned by the current sponsor (per docs/data-model/data-model-and-rls-matrix.md) | After A created a listing, A’s list showed only **Sponsor A Test Property**. Signed in as B: list was empty and did not include A’s title. Loader uses `createRequestSupabase()` with no owner filter; migration policy `listings_select_own` is `USING (owner_id = auth.uid())`. | pass | Also confirmed via anon-key client as B: `select` returned 0 rows. |
 | 3.3 | Empty state is safe (no error that leaks other tenants’ data) | Before A created a listing, and again as B with no rows: UI showed static **No properties yet** copy with no alert and no other tenants’ titles. | pass | |
 
 **Section result:** pass

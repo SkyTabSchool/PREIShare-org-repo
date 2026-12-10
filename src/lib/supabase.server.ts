@@ -1,12 +1,12 @@
 // Server-only module. Do not import this file from pure client components.
-// Match env names to your docs/env-var-checklist.md (.env.example).
+// Match env names to your docs/setup/env-var-checklist.md (.env.example).
 import { createServerClient } from '@supabase/ssr'
 import { createClient } from '@supabase/supabase-js'
 import type { Database } from './supabase/types'
 
 function requireEnv(name: string, value: string | undefined): string {
   if (!value) {
-    throw new Error(`Missing server env ${name}. See docs/env-var-checklist.md.`)
+    throw new Error(`Missing server env ${name}. See docs/setup/env-var-checklist.md.`)
   }
   return value
 }

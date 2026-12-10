@@ -1,7 +1,7 @@
 # Embeddings learner notes (PREIshare)
 
 Notes for the semantic-search tutorial slice. Check examples against
-`docs/semantic-search-requirements.md` (especially section 3 example queries).
+`docs/semantic-search/semantic-search-requirements.md` (especially section 3 example queries).
 
 ## Plain-language definition
 An embedding is a list of numbers that stands for the *meaning* of a piece of text

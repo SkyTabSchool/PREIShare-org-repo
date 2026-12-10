@@ -3,12 +3,12 @@
 ## Purpose
 
 Enable semantic property search storage in Supabase PostgreSQL using pgvector,
-aligned with `docs/embedding-data-model.md`. This plan is the contract for the
+aligned with `docs/semantic-search/embedding-data-model.md`. This plan is the contract for the
 SQL migration step—no application search UI work here.
 
 ## Source of truth
 
-- Data model doc: `docs/embedding-data-model.md`
+- Data model doc: `docs/semantic-search/embedding-data-model.md`
 - Table (logical from model): `properties` → **physical:** `property_listings` (alter the existing table; do not create a parallel `properties` table)
 - Embedding column (from model): `embedding`
 - Embedding dimension (from model stand-in): `1536`
@@ -62,7 +62,7 @@ Existing listing columns on `property_listings` already cover the data-model fie
 ## Environment values (high level—no secrets in this file)
 
 List names only; real values live in local env / Supabase dashboard
-(see `.env.example` and `docs/env-var-checklist.md`):
+(see `.env.example` and `docs/setup/env-var-checklist.md`):
 
 - `SUPABASE_URL` — project API URL (server); browser uses `VITE_SUPABASE_URL`
 - `SUPABASE_SERVICE_ROLE_KEY` — trusted server/seed paths only (never expose to the browser; never use a `VITE_` prefix)

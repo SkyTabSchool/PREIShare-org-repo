@@ -1,5 +1,5 @@
 // src/lib/embeddings/types.ts
-// Contract only — adjust EMBEDDING_DIMENSIONS to match docs/embedding-data-model.md
+// Contract only — adjust EMBEDDING_DIMENSIONS to match docs/semantic-search/embedding-data-model.md
 
 /** Must match the vector column size in your pgvector schema. */
 export const EMBEDDING_DIMENSIONS = 1536;

@@ -10,7 +10,7 @@ const REFRESH_COOKIE = 'preishare_refresh_token'
 
 function requireEnv(name: string, value: string | undefined): string {
   if (!value) {
-    throw new Error(`Missing server env ${name}. See docs/env-var-checklist.md.`)
+    throw new Error(`Missing server env ${name}. See docs/setup/env-var-checklist.md.`)
   }
   return value
 }

@@ -1,5 +1,5 @@
 // Desktop / large-layout nav for the investor shell.
-// Labels and paths: docs/dashboard-routing-plan.md (via navConfig).
+// Labels and paths: docs/dashboard/dashboard-routing-plan.md (via navConfig).
 import { Link } from '@tanstack/react-router'
 import { dashboardNavItems, type DashboardNavPath } from '../layout/navConfig'
 

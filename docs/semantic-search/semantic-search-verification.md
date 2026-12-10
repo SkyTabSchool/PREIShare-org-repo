@@ -1,7 +1,7 @@
 # Semantic search verification report (PREIshare)
 
 ## Scope checked
-- Requirements source: `docs/semantic-search-requirements.md`
+- Requirements source: `docs/semantic-search/semantic-search-requirements.md`
 - UI: `src/routes/search.tsx`
 - API: `src/routes/api/properties/search.ts`
 - Search helper: `src/lib/property-search.ts`

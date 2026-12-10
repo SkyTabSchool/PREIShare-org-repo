@@ -4,7 +4,7 @@
 Reusable UI pieces for a responsive shell with **mock data only**.
 Components present structure and placeholder content; they do not call real APIs, authenticate, or add pages beyond `/dashboard`, `/dashboard/portfolio`, `/dashboard/deals`, and `/dashboard/profile`.
 
-Names below are locked for later agent prompts. Change a name only by updating this file and `docs/dashboard-ia.md` together.
+Names below are locked for later agent prompts. Change a name only by updating this file and `docs/dashboard/dashboard-ia.md` together.
 
 ## Layout components (shared chrome)
 

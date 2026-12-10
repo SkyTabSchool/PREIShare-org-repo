@@ -4,7 +4,7 @@
 **Verifier:** Kory Anderson  
 **Date:** 2026-10-03  
 **App URL tested:** http://localhost:3002  
-**Sources of truth:** `docs/investor-dashboard-brief.md`, `docs/dashboard-ia.md`, `docs/component-plan.md`
+**Sources of truth:** `docs/dashboard/investor-dashboard-brief.md`, `docs/dashboard/dashboard-ia.md`, `docs/dashboard/component-plan.md`
 
 The walkthrough below records the 2026-10-03 shell. The layout file is now `src/routes/dashboard/route.tsx`, and `/dashboard` renders placeholder home copy instead of the stats row described in R1.
 

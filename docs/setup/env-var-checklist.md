@@ -1,10 +1,10 @@
 # Environment variable checklist
 
-Review sheet for [sponsor-auth-requirements.md](sponsor-auth-requirements.md) section 7.
+Review sheet for [sponsor-auth-requirements.md](../requirements/sponsor-auth-requirements.md) section 7.
 It names variables and what they are for.
 It does not contain real keys, tokens, or connection strings.
 
-Placeholders live in `[.env.example](../.env.example)`. Real values belong in a local `.env` that git ignores.
+Placeholders live in `[.env.example](../../.env.example)`. Real values belong in a local `.env` that git ignores.
 
 ## Names
 
