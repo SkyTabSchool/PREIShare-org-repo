@@ -48,6 +48,9 @@ function DashboardLayout() {
           <Link to="/dashboard/listings" className="text-sm underline">
             Listings
           </Link>
+          <Link to="/saved" className="text-sm underline">
+            Saved
+          </Link>
           <button type="button" onClick={() => void handleSignOut()} className="text-sm underline">
             Sign out
           </button>
