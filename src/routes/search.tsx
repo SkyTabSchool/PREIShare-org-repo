@@ -2,23 +2,17 @@
 // response only. Do not sort, filter by score, or invent a similarity value.
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, type SubmitEvent } from 'react'
+import { SearchResults, type SearchHit } from '../components/search/SearchResults'
 
 export const Route = createFileRoute('/search')({
   component: PropertySearchPage,
 })
 
-type SearchResult = {
-  id: string
-  title: string
-  description: string
-  similarity: number | null
-}
-
 type SearchStatus = 'idle' | 'loading' | 'error' | 'done'
 
 function PropertySearchPage() {
   const [query, setQuery] = useState('')
-  const [results, setResults] = useState<SearchResult[]>([])
+  const [results, setResults] = useState<SearchHit[]>([])
   const [status, setStatus] = useState<SearchStatus>('idle')
   const [errorMessage, setErrorMessage] = useState('')
 
@@ -97,19 +91,7 @@ function PropertySearchPage() {
           </p>
         ) : null}
 
-        {results.length > 0 ? (
-          <ul className="mt-6 grid list-none gap-3 p-0">
-            {results.map((result) => (
-              <li key={result.id} className="demo-list-item">
-                <strong className="text-[var(--sea-ink)]">{result.title}</strong>
-                <p className="mt-1 mb-2 text-sm text-[var(--sea-ink-soft)]">{snippet(result.description)}</p>
-                <p className="m-0 text-sm text-[var(--sea-ink)]">
-                  Similarity: {formatSimilarity(result.similarity)}
-                </p>
-              </li>
-            ))}
-          </ul>
-        ) : null}
+        {results.length > 0 ? <SearchResults results={results} /> : null}
       </section>
     </main>
   )
@@ -124,12 +106,12 @@ function readError(data: unknown): string {
 }
 
 /** Keep the API array order. Missing scores stay missing. */
-function readResults(data: unknown): SearchResult[] {
+function readResults(data: unknown): SearchHit[] {
   if (!data || typeof data !== 'object' || !('results' in data)) return []
   const results = (data as { results?: unknown }).results
   if (!Array.isArray(results)) return []
 
-  const rows: SearchResult[] = []
+  const rows: SearchHit[] = []
   for (const row of results) {
     if (!row || typeof row !== 'object') continue
     const item = row as Record<string, unknown>
@@ -145,14 +127,4 @@ function readResults(data: unknown): SearchResult[] {
     })
   }
   return rows
-}
-
-function snippet(description: string): string {
-  if (description.length <= 160) return description
-  return `${description.slice(0, 160)}…`
-}
-
-function formatSimilarity(similarity: number | null): string {
-  if (similarity === null) return '—'
-  return similarity.toFixed(3)
 }
