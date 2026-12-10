@@ -23,6 +23,55 @@ The log's green runs are not current HEAD. This step does not treat pr-ci as gre
 - Reviewer and maintainer are the same person: yes
 - Privacy is touched, so the author is not the only human on the privacy outcome: no. Privacy is needs-info. No second person is named in this repo.
 
+## Human outcomes
+
+Marked by: Kory Anderson. Exactly one outcome per section: pass, fail, or needs-info.
+
+### Sign-in
+
+- Outcome: needs-info
+- What I opened: `src/routes/saved.tsx` (unsigned visitors hit `throw redirect({ to: '/login' })`), and `supabase/config.toml` (`minimum_password_length = 6`, `enable_confirmations = false`)
+- Whose data a signed-in investor should see: only their own shortlist
+
+`/saved` sends a visitor with no sponsor session to `/login`. The new auth settings in `supabase/config.toml` are not clearly limited to local development in the pull request, so sign-in is not pass.
+
+### Money
+
+- Outcome: pass
+- What I opened: `src/components/saved/MoreLikeThis.tsx`, `src/lib/property-search.ts`, `src/server/saved-properties.ts`, and `supabase/migrations/20260415000000_saved_properties.sql`
+- Money words found: none for a charge, fee, invoice, or payment. `price` on `PropertyMatch` is a listing attribute from `match_properties`. No saved-properties file writes a money amount.
+
+### Privacy
+
+- Outcome: needs-info
+- Human statement: another investor must not see this shortlist
+- What I opened: `supabase/migrations/20260415000000_saved_properties.sql` (select, insert, update, and delete each require `user_id = auth.uid()`), `src/routes/saved.tsx`, and `src/components/listings/SavePropertyButton.tsx`
+- Who may see a row: the signed-in investor who owns it, not a different investor
+- Second human who checked this, if outcome is pass: none. The author is the only named person, so privacy is not pass.
+- AI "looks fine" used as evidence: no
+
+The rehearsal says privacy between two investors was not tested. Policies describe own-row access. That is not a second person's check.
+
+### Product intent
+
+- Outcome: fail
+- This change is still the private Saved Properties shortlist, not a new product: yes. Compared with the feature brief: a signed-in investor can save and remove listings, open a sign-in-only `/saved` page, and see More Like This by reusing `match_properties`.
+
+Fail because search save failed in the rehearsal ("Could not save this property."), `/saved` shows "Saved property" instead of the listing title, and `/saved` has no remove control. Fail blocks merge. A green pr-ci check is not permission to merge.
+
+## Scope (human)
+
+- Recreated the properties table: no. `supabase/migrations/20260415000000_saved_properties.sql` creates `public.saved_properties` and references `public.property_listings`. It does not create that listings table.
+- Added a second CI workflow: no. The only workflow file is `.github/workflows/pr-ci.yml`.
+- Created a new hosting project: no.
+- Replaced an existing route or wrote a second pr-ci workflow: no. `src/routes/saved.tsx` is a new route. `src/routes/search.tsx` is still the search page.
+
+## Gate result
+
+- Any section fail or needs-info: yes
+- Ready for the later merge step: no. Product intent is fail. Sign-in and privacy are needs-info. No second human checked privacy.
+- Merge clicked in this step: no
+
 ## AI suggested — not a decision
 
 Paste the chat-assistant reply that followed docs/ci/ai-pr-review-prompts.md. Keep its headings.
@@ -225,52 +274,3 @@ The human, not the assistant, writes this section.
 - Finding 8: accepted — human reason: The repo renames an older migration and edits the listings migration with `drop policy if exists`. I did not compare that history to a live database. `docs/saved-properties/data-model.md` says applied: yes, and does not say that database is Production.
 - Finding 9: accepted — human reason: `supabase/config.toml` is the local CLI file (local ports, `project_id = "INFO_3330"`, header points at local development docs) and it also sets `minimum_password_length = 6` and `enable_confirmations = false`. The pull request does not say this file stays off the hosted project.
 - Finding 10: accepted — human reason: The pull request log names pull request #3, while `docs/saved-properties/pr-description.md` still says "Status: not opened yet." The delivery plan says topic 1 repo checks are done, and the data-model review line still reads like unfilled template text. Those docs do not agree on what is current.
-
-## Human outcomes
-
-Marked by: Kory Anderson. Exactly one outcome per section: pass, fail, or needs-info.
-
-### Sign-in
-
-- Outcome: needs-info
-- What I opened: `src/routes/saved.tsx` (`throw redirect({ to: '/login' })` when `readSponsorSession()` is missing), `src/routes/dashboard.tsx` (same redirect), `supabase/config.toml` (`minimum_password_length = 6`, `enable_confirmations = false`)
-- Whose data a signed-in investor should see: only their own shortlist
-
-Unsigned visitors are sent to `/login` before saved rows load. That part is clear. The new auth settings in `supabase/config.toml` are not clearly limited to local development in the pull request, so I am not marking sign-in pass.
-
-### Money
-
-- Outcome: pass
-- What I opened: `src/components/saved/MoreLikeThis.tsx`, `src/lib/property-search.ts`, `src/server/saved-properties.ts`, `supabase/migrations/20260415000000_saved_properties.sql`
-- Money words found: none for a charge, fee, invoice, or payment. `price` on `PropertyMatch` is a listing attribute from `match_properties`. `generatePropertyEmbedding` reads `EMBEDDING_API_KEY` on the server. That is not an investor charge in this change. No saved-properties file writes a money amount.
-
-### Privacy
-
-- Outcome: needs-info
-- Human statement: another investor must not see this shortlist
-- What I opened: `supabase/migrations/20260415000000_saved_properties.sql` (select, insert, update, and delete policies each require `user_id = auth.uid()`), `src/routes/saved.tsx`, `src/components/listings/SavePropertyButton.tsx`, `src/server/saved-properties.test.ts`, `docs/saved-properties/demo-rehearsal.md`
-- Who may see a row: the signed-in investor who owns it, not a different investor
-- Second human who checked this, if outcome is pass: none. A pass would need a different person from the author. Privacy stays needs-info.
-- AI "looks fine" used as evidence: no
-
-The policies say each investor gets only their own rows. The rehearsal says that was not tested with two accounts. `searchPropertiesByText` uses the service-role client, so More Like This can return listing titles the signed-in user's row policy would not return. I cannot tell from the diff, the pull request body, and the rehearsal who can see which listing fields after a save.
-
-### Product intent
-
-- Outcome: fail
-- This change is still the private Saved Properties shortlist, not a new product: yes. Compared with the feature brief sentence: a signed-in investor can save and remove listings, open a sign-in-only `/saved` page, and see More Like This by reusing `match_properties`.
-
-Fail because the same brief is not what the branch does end to end. Search save failed in the rehearsal. `/saved` does not show the real title, description, or location. Save controls do not remember that a property is already saved, and `/saved` has no remove control. That is misleading decision support for the shortlist this pull request says it adds. Fail blocks merge even though the logged pr-ci runs passed.
-
-## Scope (human)
-
-- Recreated the properties table: no. `supabase/migrations/20260415000000_saved_properties.sql` creates `public.saved_properties` and references `public.property_listings`. It does not create that listings table.
-- Added a second CI workflow: no. The only workflow file is `.github/workflows/pr-ci.yml`.
-- Created a new hosting project: no. No new Vercel project file in this review.
-- Replaced an existing route or wrote a second pr-ci workflow: no. `src/routes/saved.tsx` is a new route. `src/routes/search.tsx` is still the search page. `src/routes/dashboard.tsx` still redirects unsigned visitors to `/login`.
-
-## Gate result
-
-- Any section fail or needs-info: yes
-- Ready for the later merge step: no. Product intent is fail. Sign-in and privacy are needs-info. No second human checked privacy. The green runs in the log are not current HEAD e11a257.
-- Merge clicked in this step: no
