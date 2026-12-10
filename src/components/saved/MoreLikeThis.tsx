@@ -1,8 +1,8 @@
 // Similar listings for one saved property.
-// searchPropertiesByText is server-only and takes listing text, not a property id.
+// The page passes the listing id (property_id). This component loads that
+// listing's text on the server, then calls searchPropertiesByText.
 import { useEffect, useState } from 'react'
 import { createServerFn } from '@tanstack/react-start'
-import type { SavedProperty } from '../../types/saved-property'
 import { searchPropertiesByText } from '../../lib/property-search'
 
 type SimilarListing = {
@@ -11,7 +11,8 @@ type SimilarListing = {
 }
 
 type MoreLikeThisProps = {
-  saved: SavedProperty
+  /** Listing id from the saved row (saved_properties.property_id). */
+  propertyId: string
 }
 
 const MAX_SIMILAR = 3
@@ -19,41 +20,46 @@ const MAX_SIMILAR = 3
 const loadSimilarListings = createServerFn({ method: 'POST' })
   .validator((input: unknown) => {
     if (!input || typeof input !== 'object') {
-      throw new Error('A listing query is required.')
+      throw new Error('A listing id is required.')
     }
-    const query = (input as { query?: unknown }).query
-    if (typeof query !== 'string' || !query.trim()) {
-      throw new Error('A listing query is required.')
+    const propertyId = (input as { propertyId?: unknown }).propertyId
+    if (typeof propertyId !== 'string' || !propertyId.trim()) {
+      throw new Error('A listing id is required.')
     }
-    return { query: query.trim() }
+    return { propertyId: propertyId.trim() }
   })
   .handler(async ({ data }): Promise<SimilarListing[]> => {
-    const matches = await searchPropertiesByText(data.query, MAX_SIMILAR + 1)
-    return matches.map((row) => ({ id: row.id, title: row.title }))
+    const query = await listingText(data.propertyId)
+    if (!query) return []
+
+    const matches = await searchPropertiesByText(query, MAX_SIMILAR + 1)
+    return matches
+      .filter((row) => row.id !== data.propertyId)
+      .slice(0, MAX_SIMILAR)
+      .map((row) => ({ id: row.id, title: row.title }))
   })
 
-function readPropertyId(saved: SavedProperty): string {
-  const record = saved as SavedProperty & {
-    property_id?: string
-    propertyId?: string
-  }
-  const id = record.property_id ?? record.propertyId
-  if (!id) {
-    throw new Error('SavedProperty has no property id')
-  }
-  return id
-}
+async function listingText(propertyId: string): Promise<string> {
+  const { createRequestSupabase } = await import('../../server/sponsor-session.server')
+  const supabase = await createRequestSupabase()
+  const { data, error } = await supabase
+    .from('property_listings')
+    .select('title, description, city')
+    .eq('id', propertyId)
+    .maybeSingle()
 
-function listingQuery(saved: SavedProperty): string {
-  return [saved.listing.title, saved.listing.description ?? '', saved.listing.location ?? '']
+  if (error) {
+    throw new Error('Could not load this listing.')
+  }
+  if (!data) return ''
+
+  return [data.title, data.description ?? '', data.city]
     .map((part) => part.trim())
     .filter(Boolean)
     .join('\n\n')
 }
 
-export function MoreLikeThis({ saved }: MoreLikeThisProps) {
-  const propertyId = readPropertyId(saved)
-  const query = listingQuery(saved)
+export function MoreLikeThis({ propertyId }: MoreLikeThisProps) {
   const [items, setItems] = useState<SimilarListing[]>([])
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
 
@@ -62,18 +68,9 @@ export function MoreLikeThis({ saved }: MoreLikeThisProps) {
 
     async function loadSimilar() {
       try {
-        if (!query) {
-          if (!ignore) {
-            setItems([])
-            setStatus('ready')
-          }
-          return
-        }
-
-        const matches = await loadSimilarListings({ data: { query } })
-        const others = matches.filter((row) => row.id !== propertyId).slice(0, MAX_SIMILAR)
+        const matches = await loadSimilarListings({ data: { propertyId } })
         if (!ignore) {
-          setItems(others)
+          setItems(matches)
           setStatus('ready')
         }
       } catch {
@@ -87,7 +84,7 @@ export function MoreLikeThis({ saved }: MoreLikeThisProps) {
     return () => {
       ignore = true
     }
-  }, [propertyId, query])
+  }, [propertyId])
 
   if (status === 'loading') {
     return <p>Looking for similar listings…</p>

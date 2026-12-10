@@ -1,6 +1,6 @@
 // Signed-in shortlist. Unsigned visitors are redirected before saved rows load.
 // Same gate as /dashboard: readSponsorSession, then /login. No app shell.
-import { createFileRoute, redirect } from '@tanstack/react-router'
+import { createFileRoute, Link, redirect } from '@tanstack/react-router'
 import { MoreLikeThis } from '../components/saved/MoreLikeThis'
 import { listSavedProperties } from '../server/saved-properties'
 import { readSponsorSession } from '../server/sponsor-session'
@@ -30,10 +30,15 @@ function SavedPropertiesPage() {
 
         {!result.ok ? (
           <p className="mb-0 text-sm text-[#9f3030]" role="alert">
-            {result.error}
+            Your saved properties could not be loaded.
           </p>
         ) : result.items.length === 0 ? (
-          <p className="demo-muted mb-0 text-sm">You have not saved any properties yet.</p>
+          <p className="demo-muted mb-0 text-sm">
+            You have not saved any properties yet.{' '}
+            <Link to="/search" className="font-semibold text-[var(--sea-ink)]">
+              Search properties
+            </Link>
+          </p>
         ) : (
           <ul className="m-0 grid list-none gap-6 p-0">
             {result.items.map((saved) => (
@@ -48,7 +53,7 @@ function SavedPropertiesPage() {
                   {saved.listing.description ? (
                     <p className="mt-2 mb-0 text-sm">{saved.listing.description}</p>
                   ) : null}
-                  <MoreLikeThis saved={saved} />
+                  <MoreLikeThis propertyId={saved.property_id} />
                 </article>
               </li>
             ))}
