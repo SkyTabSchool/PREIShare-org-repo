@@ -1,6 +1,6 @@
 -- PREIshare semantic search storage (pgvector).
--- Follows docs/embedding-data-model.md (properties + embedding) and
--- docs/pgvector-setup-plan.md (extension first, then vector column; no index yet).
+-- Follows docs/semantic-search/embedding-data-model.md (properties + embedding) and
+-- docs/semantic-search/pgvector-setup-plan.md (extension first, then vector column; no index yet).
 --
 -- Order matters:
 --   1) Enable the vector extension (types/operators do not exist without it).

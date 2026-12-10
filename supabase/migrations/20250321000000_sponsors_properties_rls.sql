@@ -1,5 +1,5 @@
 -- Sponsor profiles and property_listings RLS.
--- Follows docs/data-model-and-rls-matrix.md.
+-- Follows docs/data-model/data-model-and-rls-matrix.md.
 -- profiles.id and property_listings.owner_id both reference auth.users(id).
 -- Policies compare those columns to auth.uid(). No policy for anon.
 -- No DELETE policy on profiles. Listing policies already exist in

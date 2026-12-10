@@ -1,6 +1,6 @@
 -- Rank public.properties by cosine distance against a query embedding.
 -- Follows supabase/migrations/20250315000000_enable_pgvector_properties.sql
--- and docs/pgvector-setup-plan.md:
+-- and docs/semantic-search/pgvector-setup-plan.md:
 --   table public.properties
 --   column embedding vector(1536)
 --   metric: pgvector cosine distance operator <=> (smaller distance = closer)
