@@ -12,7 +12,9 @@ import { createRequestSupabase } from './sponsor-session.server'
 import type { Database } from '../lib/supabase/types'
 import type { SavedProperty } from '../types'
 
-type RequestSupabase = Awaited<ReturnType<typeof createRequestSupabase>>
+// Routes and buttons import this module. Call createRequestSupabase and
+// setResponseHeader only inside createServerFn handlers so the client build
+// does not keep sponsor-session.server.ts or @tanstack/react-start/server.
 
 type SavedRow = {
   id: string
@@ -87,14 +89,10 @@ export type RemoveSavedResult =
   | { ok: true; removed: boolean }
   | { ok: false; error: string }
 
-function privateResponse() {
-  setResponseHeader('Cache-Control', 'no-store')
-}
-
-async function sessionUserId(): Promise<
-  { ok: true; userId: string; supabase: RequestSupabase } | { ok: false; error: string }
+async function sessionUserId(supabase: SupabaseClient<Database>): Promise<
+  | { ok: true; userId: string; supabase: SupabaseClient<Database> }
+  | { ok: false; error: string }
 > {
-  const supabase = await createRequestSupabase()
   const { data, error } = await supabase.auth.getUser()
   if (error || !data.user?.id) {
     return { ok: false, error: 'Sign in required.' }
@@ -127,8 +125,8 @@ function propertyIdFromBrowser(
 
 export const listSavedProperties = createServerFn({ method: 'GET' }).handler(
   async (): Promise<ListSavedResult> => {
-    privateResponse()
-    const session = await sessionUserId()
+    setResponseHeader('Cache-Control', 'no-store')
+    const session = await sessionUserId(await createRequestSupabase())
     if (!session.ok) return session
 
     const { data, error } = await savedProperties(session.supabase)
@@ -149,11 +147,11 @@ export const listSavedProperties = createServerFn({ method: 'GET' }).handler(
 export const saveProperty = createServerFn({ method: 'POST' })
   .validator((input: unknown) => input)
   .handler(async ({ data }): Promise<SavePropertyResult> => {
-    privateResponse()
+    setResponseHeader('Cache-Control', 'no-store')
     const property = propertyIdFromBrowser(data)
     if (!property.ok) return property
 
-    const session = await sessionUserId()
+    const session = await sessionUserId(await createRequestSupabase())
     if (!session.ok) return session
 
     const { data: existing, error: readError } = await savedProperties(session.supabase)
@@ -193,11 +191,11 @@ export const saveProperty = createServerFn({ method: 'POST' })
 export const removeSavedProperty = createServerFn({ method: 'POST' })
   .validator((input: unknown) => input)
   .handler(async ({ data }): Promise<RemoveSavedResult> => {
-    privateResponse()
+    setResponseHeader('Cache-Control', 'no-store')
     const property = propertyIdFromBrowser(data)
     if (!property.ok) return property
 
-    const session = await sessionUserId()
+    const session = await sessionUserId(await createRequestSupabase())
     if (!session.ok) return session
 
     const { data: existing, error: readError } = await savedProperties(session.supabase)
