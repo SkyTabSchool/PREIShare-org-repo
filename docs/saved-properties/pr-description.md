@@ -42,15 +42,13 @@ Rehearsal result (from `docs/saved-properties/demo-rehearsal.md` only): not an o
 
 Source: `.github/workflows/pr-ci.yml`. Do not edit that file. Do not add a workflow.
 
-Job name copied from that file: Install Dependancies
+The existing pr-ci check already runs these (`docs/saved-properties/delivery-plan.md`, `.github/workflows/pr-ci.yml`):
 
-The job id in that file is `ci`. The workflow name is PR CI. These existing step names must pass, spelled as that file spells them:
-
-- Install dependencies
-- Typecheck
-- Build
-- Lint
-- Test
+- install
+- typecheck
+- build
+- lint
+- test
 
 A green check means those automated steps passed. It is not human approval. It is not Production proof (`docs/saved-properties/delivery-plan.md`).
 
@@ -68,7 +66,7 @@ A green check means those automated steps passed. It is not human approval. It i
 | Save and remove appear on cards and search results | `src/components/listings/ListingCard.tsx`, `src/components/search/SearchResults.tsx`, `src/components/listings/SavePropertyButton.tsx` | yes |
 | Shortlist is private to the signed-in investor | `supabase/migrations/20260415000000_saved_properties.sql` | yes |
 | Rehearsal result above | `docs/saved-properties/demo-rehearsal.md` | yes |
-| Required checks are the steps Install dependencies, Typecheck, Build, Lint, and Test | `.github/workflows/pr-ci.yml` | yes |
+| Required checks are install, typecheck, build, lint, and test | `.github/workflows/pr-ci.yml` | yes |
 
 The two-investor rehearsal is not in the "yes" on the privacy row. That row matches the migration policies. `docs/saved-properties/demo-rehearsal.md` says that check was not observed.
 
