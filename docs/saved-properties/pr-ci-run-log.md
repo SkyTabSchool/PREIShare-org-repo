@@ -21,7 +21,7 @@ No second workflow was added. The only workflow that counts is `.github/workflow
 ## Workflow
 - Workflow file: .github/workflows/pr-ci.yml
 - Workflow name on GitHub: PR CI
-- Job name: Install Dependancies
+- Job name: Quality
 - Trigger that started the recorded run: synchronize
 - Run URL (the Checks / Actions link for this run): https://github.com/SkyTabSchool/PREIShare-org-repo/actions/runs/48482481619/job/148933224406
 - Date and time you observed the result (include timezone): 2026-12-09 22:50 MDT
