@@ -30,7 +30,7 @@ Leave these alone. They already exist in this repo:
 - pgvector and the existing embedding column. Do not enable pgvector again and do not add a second embedding column.
 - The existing match_properties function and search page. Reuse them.
 - .github/workflows/pr-ci.yml. Do not add a second continuous integration workflow and do not edit that file in topic 1.
-- The one Vercel Hobby project recorded in docs/vercel-hobby-setup.md. Do not create a new hosting project. Do not paste secrets, passwords, or .env lines into this brief.
+- The one Vercel Hobby project recorded in docs/setup/vercel-hobby-setup.md. Do not create a new hosting project. Do not paste secrets, passwords, or .env lines into this brief.
 
 ## Topic split
 
@@ -46,7 +46,7 @@ Leave these alone. They already exist in this repo:
 | Listings table and row rules | `supabase/migrations/20250321000000_property_listings.sql` | Table name: `property_listings` | Do not recreate this table |
 | Search or match_properties | `src/routes/search.tsx` (also opened `supabase/migrations/20250315000001_match_properties_function.sql` and `src/lib/property-search.ts`) | Search page posts a query to the existing properties search API; `match_properties` ranks rows by embedding similarity for reuse as More like this. | Reuse for More like this |
 | CI workflow | .github/workflows/pr-ci.yml | Runs install, typecheck, build, lint, and test on pull requests | Do not add a second workflow |
-| Hosting notes | docs/vercel-hobby-setup.md | One Hobby project and a Production URL already exist | Same project; no secrets copied here |
+| Hosting notes | docs/setup/vercel-hobby-setup.md | One Hobby project and a Production URL already exist | Same project; no secrets copied here |
 
 ## Planned pieces (requirements only — no code in this file)
 
