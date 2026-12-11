@@ -48,13 +48,6 @@ Leave these alone. They already exist in this repo:
 | CI workflow | .github/workflows/pr-ci.yml | Runs install, typecheck, build, lint, and test on pull requests | Do not add a second workflow |
 | Hosting notes | docs/setup/vercel-hobby-setup.md | One Hobby project and a Production URL already exist | Same project; no secrets copied here |
 
-## Planned pieces (requirements only — no code in this file)
-
-- A later saved_properties table, keyed to the signed-in user id, with row rules so each investor sees only their own rows.
-- Save and remove controls on existing property cards and search results.
-- A /saved route that requires sign-in.
-- More like this that calls the existing similarity helper.
-
 ## Out of scope for topic 1
 
 - Merging to main.

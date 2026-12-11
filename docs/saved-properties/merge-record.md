@@ -28,8 +28,8 @@ Writing this file does not turn a rule on. A rule that did not save is not enfor
 - Head branch: feature/saved-properties
 - Base branch: main
 - Result on the latest commit before I clicked Merge: green. I did not click Merge. The latest commit is still the head of the open pull request.
-- Run id or run URL from GitHub, compared with docs/saved-properties/pr-ci-run-log.md: https://github.com/SkyTabSchool/PREIShare-org-repo/actions/runs/48660978513/job/149561491514 (run 48660978513). Check name on that run: `Install Dependancies`. Conclusion: success. Completed 2026-12-10 15:19 MST. The run log does not name this run. It records earlier green runs https://github.com/SkyTabSchool/PREIShare-org-repo/actions/runs/48482481619/job/148933224406 (SHA 870d86f96647587fd255a17011671e36ba0a446f) and https://github.com/SkyTabSchool/PREIShare-org-repo/actions/runs/48485546556/job/148943386870 (SHA 0e184069ad38258dffa0528fe2111424ef43c648). Those older SHAs are not the latest commit.
-- Commit id that the green check covered: 5cf14f117989486692bd0e1160f5d3d6dda2bb59
+- Run id or run URL from GitHub, compared with docs/saved-properties/pr-ci-run-log.md: https://github.com/SkyTabSchool/PREIShare-org-repo/actions/runs/48682320986/job/149636084391 (run 48682320986). Check name on that run: `Install Dependancies`. Conclusion: success. The run log does not name this run. An earlier receipt of this file named commit 5cf14f117989486692bd0e1160f5d3d6dda2bb59. That commit is not the head.
+- Commit id that the green check covered: 9c6d4b319e4c4d9fa2a841fe3dfa5dc247e5467b
 - I merged while pr-ci was red or not run: no
 
 ## Gate 2 — human review
@@ -37,16 +37,16 @@ Writing this file does not turn a rule on. A rule that did not save is not enfor
 - Was docs/saved-properties/human-review-record.md complete before merge: yes. The record is filled. Its gate result is not a pass.
 - Human reviewer name, a person and not an AI tool: Kory Anderson
 - Review date: 2026-12-10
-- Open blockers at merge time: product intent is fail (search save failed in the rehearsal, `/saved` shows "Saved property" instead of the listing title, and `/saved` has no remove control). Sign-in is needs-info. Privacy is needs-info, and no second person checked it. The record says ready for the later merge step: no.
+- Open blockers at merge time: product intent is fail (listing cards no longer save, and `/saved` has no remove control). Sign-in is needs-info. Privacy is needs-info, and no second person checked the database policies. The record says ready for the later merge step: no.
 
 ## Merge decision
 
-- Both gates passed: no. Gate 1 is green on 5cf14f117989486692bd0e1160f5d3d6dda2bb59. Gate 2 is not passed.
+- Both gates passed: no. Gate 1 is green on 9c6d4b319e4c4d9fa2a841fe3dfa5dc247e5467b. Gate 2 is not passed.
 - I clicked Merge: no
 - If I did not merge, the gate that failed and why I stopped: Gate 2. docs/saved-properties/human-review-record.md marks product intent fail and sign-in and privacy needs-info. That file says a green pr-ci check is not permission to merge, and that fail blocks merge. docs/saved-properties/pr-description.md still says not merged. I stopped.
 - Merge method GitHub showed: not merged
 - Merge commit id GitHub showed after merge: not merged
-- If squash or rebase created a different id than the commit pr-ci checked, both ids: not merged. The commit the green check covered remains 5cf14f117989486692bd0e1160f5d3d6dda2bb59.
+- If squash or rebase created a different id than the commit pr-ci checked, both ids: not merged. The commit the green check covered remains 9c6d4b319e4c4d9fa2a841fe3dfa5dc247e5467b.
 - Date and time merged: not merged
 - How this receipt reached the repo: not pushed to main. This file is on feature/saved-properties for the still-open pull request #3. There is no follow-up pull request number.
 
