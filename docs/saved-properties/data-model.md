@@ -2,6 +2,7 @@
 
 ## Migration file
 - Path: supabase/migrations/20260415000000_saved_properties.sql
+- Foreign key retarget: supabase/migrations/20261210000000_saved_properties_reference_properties.sql
 - Creates: public.saved_properties, unique (user_id, property_id), index on user_id, RLS, four policies
 - Does not create: properties, property_listings, pgvector, an embedding column, or match_properties
 
@@ -10,12 +11,12 @@
 | --- | --- | --- |
 | id | uuid | primary key, default gen_random_uuid() |
 | user_id | uuid | not null, references auth.users(id) on delete cascade, compared to auth.uid() |
-| property_id | uuid | not null, references the EXISTING listings table on delete cascade |
+| property_id | uuid | not null, references public.properties(id) on delete cascade |
 | created_at | timestamptz | not null, default now() |
 
 ## Foreign key target
-- Listings table used: public.property_listings
-- Why this name: The feature brief inspection log records `property_listings` from `supabase/migrations/20250321000000_property_listings.sql` as the existing listings table to reuse.
+- Table used: public.properties
+- Why this name: Search results and `match_properties` return `public.properties` ids. Those ids are not in `public.property_listings`. Sponsor listing cards do not save through this column.
 - This migration does not CREATE that table: yes
 
 ## Policies (plain language)

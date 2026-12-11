@@ -1,6 +1,5 @@
 // Presentational listing summary. Props in only — no env, no database client.
 import type { ListingStatus } from '../../lib/listings/schema'
-import { SavePropertyButton } from './SavePropertyButton'
 
 export type ListingCardProps = {
   listing: {
@@ -27,9 +26,6 @@ export function ListingCard({ listing }: ListingCardProps) {
       <p className="text-sm text-slate-700">{place}</p>
       <p className="mt-2 text-sm font-medium text-slate-900">{formatPrice(listing.price)}</p>
       <p className="mt-1 text-sm text-slate-600">Status: {listing.status}</p>
-      <div className="mt-3">
-        <SavePropertyButton propertyId={listing.id} initiallySaved={false} />
-      </div>
     </article>
   )
 }

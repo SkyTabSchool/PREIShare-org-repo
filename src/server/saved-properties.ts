@@ -3,14 +3,15 @@
 //
 // createRequestSupabase uses the anon key plus the sponsor session, so the
 // saved_properties policies still apply. Do not switch these queries to the
-// service-role client. This module reads and writes only saved_properties.
-// The browser may send a property id. user_id always comes from auth.getUser().
+// service-role client. Writes go to saved_properties only. Screen fields are
+// read from public.properties. The browser may send a property id.
+// user_id always comes from auth.getUser().
 import { createServerFn } from '@tanstack/react-start'
 import { setResponseHeader } from '@tanstack/react-start/server'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { createRequestSupabase } from './sponsor-session.server'
 import type { Database } from '../lib/supabase/types'
-import type { SavedProperty } from '../types'
+import type { SavedProperty, SavedPropertyListing } from '../types/saved-property'
 
 // Routes and buttons import this module. Call createRequestSupabase and
 // setResponseHeader only inside createServerFn handlers so the client build
@@ -63,17 +64,84 @@ function savedProperties(supabase: SupabaseClient<Database>) {
   return (supabase as unknown as SupabaseClient<SavedPropertiesSchema>).from('saved_properties')
 }
 
-function toSavedProperty(row: SavedRow): SavedProperty {
+type PropertyScreenRow = {
+  id: string
+  title: string
+  description: string | null
+  city: string | null
+  state: string | null
+}
+
+export function listingFromProperty(
+  row: Omit<PropertyScreenRow, 'id'> | null | undefined,
+): SavedPropertyListing {
+  if (!row) {
+    return { title: '', description: null, location: null }
+  }
+
+  const description = (row.description ?? '').trim()
+  const location = [row.city, row.state]
+    .map((part) => (typeof part === 'string' ? part.trim() : ''))
+    .filter((part) => part.length > 0)
+    .join(', ')
+
+  return {
+    title: row.title.trim(),
+    description: description.length > 0 ? description : null,
+    location: location.length > 0 ? location : null,
+  }
+}
+
+function toSavedProperty(row: SavedRow, listing: SavedPropertyListing): SavedProperty {
   return {
     id: row.id,
     user_id: row.user_id,
     property_id: row.property_id,
     created_at: row.created_at,
-    listing: {
-      title: '',
-      description: null,
-      location: null,
-    },
+    listing,
+  }
+}
+
+async function listingsFor(
+  supabase: SupabaseClient<Database>,
+  propertyIds: string[],
+  errorMessage: string,
+): Promise<
+  { ok: true; byId: Map<string, SavedPropertyListing> } | { ok: false; error: string }
+> {
+  const ids = [...new Set(propertyIds)]
+  if (ids.length === 0) return { ok: true, byId: new Map() }
+
+  const { data, error } = await supabase
+    .from('properties')
+    .select('id, title, description, city, state')
+    .in('id', ids)
+
+  if (error) return { ok: false, error: errorMessage }
+
+  const byId = new Map<string, SavedPropertyListing>()
+  for (const row of data ?? []) {
+    byId.set(row.id, listingFromProperty(row))
+  }
+  return { ok: true, byId }
+}
+
+async function savedWithListing(
+  supabase: SupabaseClient<Database>,
+  row: SavedRow,
+): Promise<SavePropertyResult> {
+  const listings = await listingsFor(
+    supabase,
+    [row.property_id],
+    'Could not load this property.',
+  )
+  if (!listings.ok) return listings
+  return {
+    ok: true,
+    saved: toSavedProperty(
+      row,
+      listings.byId.get(row.property_id) ?? listingFromProperty(null),
+    ),
   }
 }
 
@@ -136,9 +204,19 @@ export const listSavedProperties = createServerFn({ method: 'GET' }).handler(
 
     if (error) return { ok: false, error: 'Could not load your saved properties.' }
 
-    const items = (data ?? [])
-      .filter((row) => savedRowBelongsToUser(row.user_id, session.userId))
-      .map((row) => toSavedProperty(row))
+    const rows = (data ?? []).filter((row) =>
+      savedRowBelongsToUser(row.user_id, session.userId),
+    )
+    const listings = await listingsFor(
+      session.supabase,
+      rows.map((row) => row.property_id),
+      'Could not load your saved properties.',
+    )
+    if (!listings.ok) return listings
+
+    const items = rows.map((row) =>
+      toSavedProperty(row, listings.byId.get(row.property_id) ?? listingFromProperty(null)),
+    )
 
     return { ok: true, items }
   },
@@ -162,7 +240,7 @@ export const saveProperty = createServerFn({ method: 'POST' })
 
     if (readError) return { ok: false, error: 'Could not check your shortlist.' }
     if (existing && savedRowBelongsToUser(existing.user_id, session.userId)) {
-      return { ok: true, saved: toSavedProperty(existing) }
+      return savedWithListing(session.supabase, existing)
     }
 
     const { data: inserted, error: insertError } = await savedProperties(session.supabase)
@@ -177,7 +255,7 @@ export const saveProperty = createServerFn({ method: 'POST' })
         .eq('property_id', property.propertyId)
         .maybeSingle()
       if (again && savedRowBelongsToUser(again.user_id, session.userId)) {
-        return { ok: true, saved: toSavedProperty(again) }
+        return savedWithListing(session.supabase, again)
       }
       return { ok: false, error: 'Could not save this property.' }
     }
@@ -185,7 +263,7 @@ export const saveProperty = createServerFn({ method: 'POST' })
     if (!inserted || !savedRowBelongsToUser(inserted.user_id, session.userId)) {
       return { ok: false, error: 'Could not save this property.' }
     }
-    return { ok: true, saved: toSavedProperty(inserted) }
+    return savedWithListing(session.supabase, inserted)
   })
 
 export const removeSavedProperty = createServerFn({ method: 'POST' })

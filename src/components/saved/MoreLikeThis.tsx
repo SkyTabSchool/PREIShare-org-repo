@@ -1,6 +1,6 @@
 // Similar listings for one saved property.
-// The page passes the listing id (property_id). This component loads that
-// listing's text on the server, then calls searchPropertiesByText.
+// The page passes the saved properties id. This component loads that
+// catalog row's text on the server, then calls searchPropertiesByText.
 import { useEffect, useState } from 'react'
 import { createServerFn } from '@tanstack/react-start'
 import { searchPropertiesByText } from '../../lib/property-search'
@@ -11,7 +11,7 @@ type SimilarListing = {
 }
 
 type MoreLikeThisProps = {
-  /** Listing id from the saved row (saved_properties.property_id). */
+  /** properties.id stored on saved_properties.property_id. */
   propertyId: string
 }
 
@@ -43,7 +43,7 @@ async function listingText(propertyId: string): Promise<string> {
   const { createRequestSupabase } = await import('../../server/sponsor-session.server')
   const supabase = await createRequestSupabase()
   const { data, error } = await supabase
-    .from('property_listings')
+    .from('properties')
     .select('title, description, city')
     .eq('id', propertyId)
     .maybeSingle()
@@ -53,7 +53,7 @@ async function listingText(propertyId: string): Promise<string> {
   }
   if (!data) return ''
 
-  return [data.title, data.description ?? '', data.city]
+  return [data.title, data.description ?? '', data.city ?? '']
     .map((part) => part.trim())
     .filter(Boolean)
     .join('\n\n')

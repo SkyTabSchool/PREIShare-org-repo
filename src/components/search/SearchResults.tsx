@@ -8,7 +8,17 @@ export type SearchHit = {
   similarity: number | null
 }
 
-export function SearchResults({ results }: { results: SearchHit[] }) {
+export function searchHitIsSaved(savedPropertyIds: readonly string[], propertyId: string): boolean {
+  return savedPropertyIds.includes(propertyId)
+}
+
+export function SearchResults({
+  results,
+  savedPropertyIds,
+}: {
+  results: SearchHit[]
+  savedPropertyIds: readonly string[]
+}) {
   return (
     <ul className="mt-6 grid list-none gap-3 p-0">
       {results.map((hit) => (
@@ -19,7 +29,10 @@ export function SearchResults({ results }: { results: SearchHit[] }) {
             Similarity: {formatSimilarity(hit.similarity)}
           </p>
           <div className="mt-3">
-            <SavePropertyButton propertyId={hit.id} initiallySaved={false} />
+            <SavePropertyButton
+              propertyId={hit.id}
+              initiallySaved={searchHitIsSaved(savedPropertyIds, hit.id)}
+            />
           </div>
         </li>
       ))}

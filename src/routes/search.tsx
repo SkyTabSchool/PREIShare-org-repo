@@ -1,8 +1,9 @@
 // Buyer search page. Posts to /api/properties/search and renders that
 // response only. Do not sort, filter by score, or invent a similarity value.
 import { createFileRoute } from '@tanstack/react-router'
-import { useState, type SubmitEvent } from 'react'
+import { useRef, useState, type SubmitEvent } from 'react'
 import { SearchResults, type SearchHit } from '../components/search/SearchResults'
+import { listSavedProperties } from '../server/saved-properties'
 
 export const Route = createFileRoute('/search')({
   component: PropertySearchPage,
@@ -13,8 +14,10 @@ type SearchStatus = 'idle' | 'loading' | 'error' | 'done'
 function PropertySearchPage() {
   const [query, setQuery] = useState('')
   const [results, setResults] = useState<SearchHit[]>([])
+  const [savedPropertyIds, setSavedPropertyIds] = useState<string[] | null>(null)
   const [status, setStatus] = useState<SearchStatus>('idle')
   const [errorMessage, setErrorMessage] = useState('')
+  const requestId = useRef(0)
 
   async function onSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -26,8 +29,10 @@ function PropertySearchPage() {
       return
     }
 
+    const request = ++requestId.current
     setStatus('loading')
     setErrorMessage('')
+    setSavedPropertyIds(null)
 
     try {
       const response = await fetch('/api/properties/search', {
@@ -39,11 +44,22 @@ function PropertySearchPage() {
       if (!response.ok) {
         throw new Error(readError(data))
       }
+      if (request !== requestId.current) return
       // Server order and server scores. Do not sort or re-score here.
-      setResults(readResults(data))
+      const hits = readResults(data)
+      setResults(hits)
       setStatus('done')
+      if (hits.length === 0) {
+        setSavedPropertyIds([])
+        return
+      }
+      const saved = await listSavedProperties()
+      if (request !== requestId.current) return
+      setSavedPropertyIds(saved.ok ? saved.items.map((item) => item.property_id) : [])
     } catch (err) {
+      if (request !== requestId.current) return
       setResults([])
+      setSavedPropertyIds([])
       setStatus('error')
       setErrorMessage(err instanceof Error ? err.message : 'Search failed')
     }
@@ -91,7 +107,15 @@ function PropertySearchPage() {
           </p>
         ) : null}
 
-        {results.length > 0 ? <SearchResults results={results} /> : null}
+        {results.length > 0 && savedPropertyIds === null ? (
+          <p className="demo-muted mt-4 mb-0 text-sm" role="status">
+            Checking your shortlist…
+          </p>
+        ) : null}
+
+        {results.length > 0 && savedPropertyIds !== null ? (
+          <SearchResults results={results} savedPropertyIds={savedPropertyIds} />
+        ) : null}
       </section>
     </main>
   )

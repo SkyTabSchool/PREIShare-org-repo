@@ -1,4 +1,8 @@
 #:schema https://supabase.com/schemas/config/v1.json
+# DEVELOPMENT ONLY.
+# `supabase start` reads this file for the local stack. Do not push it to the
+# hosted project. Hosted Auth settings stay in the Supabase dashboard.
+# minimum_password_length and enable_confirmations in this file apply locally only.
 # For detailed configuration reference documentation, visit:
 # https://supabase.com/docs/guides/local-development/cli/config
 # A string used to distinguish different Supabase projects on the same host. Defaults to the
