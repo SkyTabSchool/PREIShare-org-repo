@@ -24,12 +24,12 @@ Writing this file does not turn a rule on. A rule that did not save is not enfor
 
 ## Gate 1 — existing pr-ci check
 
-- Pull request: #3, https://github.com/SkyTabSchool/PREIShare-org-repo/pull/3. GitHub title: Feature/saved properties. State when this receipt was written: open.
+- Pull request: #3, https://github.com/SkyTabSchool/PREIShare-org-repo/pull/3. GitHub title: Feature/saved properties. State: merged. The first draft of this receipt was written while the pull request was open.
 - Head branch: feature/saved-properties
 - Base branch: main
-- Result on the latest commit before I clicked Merge: green. I did not click Merge. The latest commit is still the head of the open pull request.
-- Run id or run URL from GitHub, compared with docs/saved-properties/pr-ci-run-log.md: https://github.com/SkyTabSchool/PREIShare-org-repo/actions/runs/48682320986/job/149636084391 (run 48682320986). Check name on that run: `Install Dependancies`. Conclusion: success. The run log does not name this run. An earlier receipt of this file named commit 5cf14f117989486692bd0e1160f5d3d6dda2bb59. That commit is not the head.
-- Commit id that the green check covered: 9c6d4b319e4c4d9fa2a841fe3dfa5dc247e5467b
+- Result on the latest commit before merge: green. Head at merge: 7ff2e46e71833a87bdee51f966a47b2755364dda.
+- Run id or run URL from GitHub, compared with docs/saved-properties/pr-ci-run-log.md: https://github.com/SkyTabSchool/PREIShare-org-repo/actions/runs/48684524437/job/149643688210 (run 48684524437). Check name on that run: `Install Dependancies`. Conclusion: success. Completed 2026-12-10 17:46 MST, before the merge at 17:48 MST. The run log does not name this run. An earlier draft of this receipt named commit 9c6d4b319e4c4d9fa2a841fe3dfa5dc247e5467b (run 48682320986). That commit is not the head that was merged. An earlier receipt also named 5cf14f117989486692bd0e1160f5d3d6dda2bb59. That commit is not the head.
+- Commit id that the green check covered: 7ff2e46e71833a87bdee51f966a47b2755364dda
 - I merged while pr-ci was red or not run: no
 
 ## Gate 2 — human review
@@ -41,14 +41,14 @@ Writing this file does not turn a rule on. A rule that did not save is not enfor
 
 ## Merge decision
 
-- Both gates passed: no. Gate 1 is green on 9c6d4b319e4c4d9fa2a841fe3dfa5dc247e5467b. Gate 2 is not passed.
-- I clicked Merge: no
-- If I did not merge, the gate that failed and why I stopped: Gate 2. docs/saved-properties/human-review-record.md marks product intent fail and sign-in and privacy needs-info. That file says a green pr-ci check is not permission to merge, and that fail blocks merge. docs/saved-properties/pr-description.md still says not merged. I stopped.
-- Merge method GitHub showed: not merged
-- Merge commit id GitHub showed after merge: not merged
-- If squash or rebase created a different id than the commit pr-ci checked, both ids: not merged. The commit the green check covered remains 9c6d4b319e4c4d9fa2a841fe3dfa5dc247e5467b.
-- Date and time merged: not merged
-- How this receipt reached the repo: not pushed to main. This file is on feature/saved-properties for the still-open pull request #3. There is no follow-up pull request number.
+- Both gates passed: no. Gate 1 is green on 7ff2e46e71833a87bdee51f966a47b2755364dda. Gate 2 is not passed.
+- I clicked Merge: yes. GitHub user SkyTabSchool merged pull request #3.
+- If I did not merge, the gate that failed and why I stopped: not applicable. The merge happened while Gate 2 was not passed. docs/saved-properties/human-review-record.md still marks product intent fail and sign-in and privacy needs-info, and it says ready for the later merge step: no. That file says a green pr-ci check is not permission to merge. docs/saved-properties/pr-description.md still says not merged.
+- Merge method GitHub showed: Create a merge commit. The commit has two parents. It is not a squash and not a rebase.
+- Merge commit id GitHub showed after merge: 8784bb8b279f3aad8556b29c7da35014d0e703ef
+- If squash or rebase created a different id than the commit pr-ci checked, both ids: not a squash or rebase. The merge commit is 8784bb8b279f3aad8556b29c7da35014d0e703ef. The commit the green check covered is 7ff2e46e71833a87bdee51f966a47b2755364dda. Those ids differ because GitHub added a merge commit.
+- Date and time merged: 2026-12-10 17:48:06 -0700
+- How this receipt reached the repo: the first draft was on feature/saved-properties and reached main inside pull request #3, still saying not merged. This update is an edit on main after that merge. It is not pushed. There is no follow-up pull request number.
 
 ## What this step did not do
 
