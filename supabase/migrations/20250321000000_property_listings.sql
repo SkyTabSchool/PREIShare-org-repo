@@ -45,6 +45,7 @@ execute function public.set_updated_at();
 
 alter table public.property_listings enable row level security;
 
+drop policy if exists listings_select_own on public.property_listings;
 -- Sponsors only see their own rows.
 create policy "listings_select_own"
   on public.property_listings
@@ -52,6 +53,7 @@ create policy "listings_select_own"
   to authenticated
   using (owner_id = auth.uid());
 
+drop policy if exists listings_insert_own on public.property_listings;
 -- Sponsors may insert only as themselves.
 create policy "listings_insert_own"
   on public.property_listings
@@ -59,6 +61,7 @@ create policy "listings_insert_own"
   to authenticated
   with check (owner_id = auth.uid());
 
+drop policy if exists listings_update_own on public.property_listings;
 -- Sponsors may update only their own rows, and cannot reassign owner_id.
 create policy "listings_update_own"
   on public.property_listings
@@ -67,6 +70,7 @@ create policy "listings_update_own"
   using (owner_id = auth.uid())
   with check (owner_id = auth.uid());
 
+drop policy if exists listings_delete_own on public.property_listings;
 -- Sponsors may delete only their own rows.
 create policy "listings_delete_own"
   on public.property_listings

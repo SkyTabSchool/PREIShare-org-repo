@@ -1,5 +1,5 @@
-// Shared Database shape aligned with docs/data-model/property-listings-schema.md
-// Table: public.property_listings
+// Shared Database shape.
+// Tables: public.properties (search catalog) and public.property_listings (sponsor inventory).
 //
 // id           uuid          not null  default gen_random_uuid()
 // owner_id     uuid          not null  FK → auth.users(id) ON DELETE CASCADE
@@ -30,6 +30,36 @@ export type PropertyListingStatus = 'draft' | 'published' | 'archived'
 export type Database = {
   public: {
     Tables: {
+      properties: {
+        Row: {
+          id: string
+          title: string
+          description: string
+          city: string | null
+          state: string | null
+          price: number | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          title: string
+          description: string
+          city?: string | null
+          state?: string | null
+          price?: number | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          title?: string
+          description?: string
+          city?: string | null
+          state?: string | null
+          price?: number | null
+          created_at?: string
+        }
+        Relationships: []
+      }
       property_listings: {
         Row: {
           id: string

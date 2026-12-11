@@ -32,7 +32,7 @@ function DashboardLayout() {
   }
 
   return (
-    <div className="min-h-screen">
+    <div className="sponsor-dashboard min-h-screen">
       <header className="flex items-center justify-between border-b px-6 py-4">
         <div>
           <p className="text-sm text-gray-500">PREIshare sponsor dashboard</p>
@@ -44,6 +44,12 @@ function DashboardLayout() {
           </Link>
           <Link to="/dashboard/properties" className="text-sm underline">
             Properties
+          </Link>
+          <Link to="/dashboard/listings" className="text-sm underline">
+            Listings
+          </Link>
+          <Link to="/saved" className="text-sm underline">
+            Saved
           </Link>
           <button type="button" onClick={() => void handleSignOut()} className="text-sm underline">
             Sign out

@@ -132,3 +132,67 @@
     transition: none !important;
   }
 }
+
+/*
+  Sponsor pages reuse light-theme text colors. Keep a solid light canvas so
+  those colors stay readable when the OS prefers a dark color scheme.
+*/
+.sponsor-dashboard {
+  background: #f3f6f5;
+  color: #143034;
+}
+
+.sponsor-dashboard > header {
+  background: #ffffff;
+  border-bottom: 1px solid #c9d7d4;
+  color: #143034;
+}
+
+.sponsor-dashboard > header p,
+.sponsor-dashboard > header .text-gray-500 {
+  color: #143034;
+}
+
+.sponsor-dashboard > header .text-gray-500 {
+  color: #3c5559;
+}
+
+.sponsor-dashboard > header nav a {
+  color: #143034;
+  font-weight: 700;
+  text-decoration-color: #143034;
+}
+
+.sponsor-dashboard > header nav a:hover,
+.sponsor-dashboard > header nav a.active {
+  color: #0c5c63;
+}
+
+.sponsor-dashboard main h1,
+.sponsor-dashboard main h2,
+.sponsor-dashboard main .text-slate-900,
+.sponsor-dashboard main .text-slate-800 {
+  color: #10282c;
+}
+
+.sponsor-dashboard main .text-gray-500,
+.sponsor-dashboard main .text-gray-600,
+.sponsor-dashboard main .text-slate-500,
+.sponsor-dashboard main .text-slate-600,
+.sponsor-dashboard main .text-slate-700 {
+  color: #3a5156;
+}
+
+.sponsor-dashboard main a:not(.demo-button) {
+  color: #0c5c63;
+  font-weight: 700;
+}
+
+.sponsor-dashboard main ul.border {
+  background: #ffffff;
+  border-color: #c9d7d4;
+}
+
+.sponsor-dashboard main li {
+  color: #143034;
+}

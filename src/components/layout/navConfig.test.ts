@@ -6,6 +6,10 @@ describe('getPageTitle', () => {
     expect(getPageTitle('/dashboard/portfolio')).toBe('Your portfolio')
   })
 
+  it('returns the saved shortlist title', () => {
+    expect(getPageTitle('/saved')).toBe('Saved properties')
+  })
+
   it('returns the nested section title for a child path', () => {
     expect(getPageTitle('/dashboard/deals/123')).toBe('Open deals')
   })

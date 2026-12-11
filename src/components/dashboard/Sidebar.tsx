@@ -14,7 +14,7 @@ const defaultNavItems: DashboardNavItem[] = dashboardNavItems.map((item) => ({
 }))
 
 export type SidebarProps = {
-  /** Defaults to Home, Portfolio, Deals, Profile from the routing plan. */
+  /** Defaults to the investor links in dashboardNavItems. */
   items?: DashboardNavItem[]
 }
 
